@@ -19,9 +19,6 @@
 			url = "github:vicinaehq/extensions";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		cachyos.url = "github:xddxdd/nix-cachyos-kernel";
-		#nixpkgs.follows = "cachyos/nixpkgs";
-		#eacnix.url = "github:samos667/eacnix";
 	};
 
 	outputs = inputs@{
@@ -34,8 +31,6 @@
 		musnix,
 		vice,
 		vicinae-extensions,
-		#eacnix,
-		cachyos,
 		...
 	}: {
 		nixosConfigurations = {
@@ -62,23 +57,11 @@
 					nix-flatpak.nixosModules.nix-flatpak
 					inputs.musnix.nixosModules.musnix
 					vice.nixosModules.default { services.vice.enable = true; }
-					#eacnix.nixosModules.default
-					cachyos.nixosModules.cachyos-eac
-					cachyos.nixosModules.epic-eac
-					
 
 					({ pkgs, ... }: {
 						environment.systemPackages = [
 							bedrock-on-linux.packages.x86_64-linux.default
 						];
-
-						nixpkgs.overlays = [ cachyos.overlays.pinned ];
-
-						#eacnix.enable = true;
-						## Optional: boot Bazzite's kernel instead of Fedora's.
-						#eacnix.vendor = "bazzite";
-						## Optional: list "NixOS EAC" in the firmware's boot menu.
-						#eacnix.boot.addToBootOrder = true;
 					})
 				];			
 			};

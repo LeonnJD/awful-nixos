@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, pkgs-stable, lib, ... }:
+{ inputs, config, pkgs, pkgs-stable, ... }:
 
 {
 	imports = [ # Include the results of the hardware scan.
@@ -20,34 +20,29 @@
 		loader = {
 			efi.canTouchEfiVariables = true;
 			
-			systemd-boot.enable = true;
+			systemd-boot.enable = false;
 
-			#grub = {
-			#	enable = false;
-			#	devices = ["nodev"];
-			#	efiSupport = true;
-			#	useOSProber = true;
-			#};
-			#
-			#limine = {
-			#	enable = true;
-			#	secureBoot.enable = true;
-			#	extraEntries = ''
-			#		  /Windows
-			#		    protocol: efi
-			#		    path: uuid(967c52cb-1313-488f-a91b-7d3afca2e4a9):/EFI/Microsoft/Boot/bootmgfw.efi
-			#		'';
-			#};
+			grub = {
+				enable = false;
+				devices = ["nodev"];
+				efiSupport = true;
+				useOSProber = true;
+			};
+			
+			limine = {
+				enable = true;
+				secureBoot.enable = true;
+				extraEntries = ''
+					  /Windows
+					    protocol: efi
+					    path: uuid(967c52cb-1313-488f-a91b-7d3afca2e4a9):/EFI/Microsoft/Boot/bootmgfw.efi
+					'';
+			};
 		};
-		
-		#kernelPackages = pkgs.linuxPackages_latest;
-		kernelModules = [ "ntsync" ];
-		#kernelParams = [ "lockdown=integrity" "iommu.passthrough=0" "intel_iommu=on" "module.sig_enforce=1" "sysctl.kernel.kexec_load_disabled=1" ];
-	};
 
-	cachyos-eac.enable = true;
-	services.epic-eac.enable = true;
-	powerManagement.cpuFreqGovernor = lib.mkForce null;
+		kernelPackages = pkgs.linuxPackages_latest;
+		kernelModules = [ "ntsync" ];
+	};
 		
 	networking = {
 		hostName = "starlight"; # Define your hostname.
