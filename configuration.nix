@@ -1,7 +1,7 @@
 { inputs, config, pkgs, pkgs-stable, ... }:
 
 {
-	imports = [ # Include the results of the hardware scan.
+	imports = [
 		./hardware-configuration.nix
 		inputs.home-manager.nixosModules.home-manager
 		inputs.musnix.nixosModules.musnix
@@ -45,7 +45,7 @@
 	};
 		
 	networking = {
-		hostName = "starlight"; # Define your hostname.
+		hostName = "starlight";
 		networkmanager.enable = true;
 		firewall.enable = false;
 	};
@@ -55,11 +55,8 @@
 	hardware = {
 		graphics = {
 			enable = true;
-			extraPackages = with pkgs; [
-				mesa.opencl # Enables Rusticl (OpenCL) support
-			];
+			extraPackages = with pkgs; [ mesa.opencl ];
 		};
-
 
 		bluetooth = {
 			enable = true;
@@ -112,7 +109,6 @@
 			alsa.enable = true;
 			alsa.support32Bit = true;
 			pulse.enable = true;
-			#jack.enable = true;
 			wireplumber.enable = true;
 		};
 
@@ -247,6 +243,7 @@
 				pavucontrol
 				speedtest-cli
 				stress
+				gparted
 
 				#Wayland
 				wl-clipboard
@@ -310,7 +307,7 @@
 				yabridge
 				yabridgectl
 				decent-sampler
-				easyeffects
+				#easyeffects
 
 				kdePackages.plasma-bigscreen
 				kdePackages.kdeconnect-kde
