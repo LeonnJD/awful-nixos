@@ -7,16 +7,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309360,
-        "narHash": "sha256-Leaa0K7+vj5V/46GhXvcrcTgDnIQSkDPWUpyhi+Sspc=",
+        "lastModified": 1796570985,
+        "narHash": "sha256-XFpYmx1fDtbrSLUCM8wkFMEF6KcBucv6P6m8UPwCosg=",
         "owner": "Wyze3306",
         "repo": "BedrockOnLinux",
-        "rev": "d99a6350970d3c5c6624712f193e4cfbb2022f9e",
+        "rev": "be0738039486d43b3625c63b175f847c6aa04b5b",
         "type": "github"
       },
       "original": {
         "owner": "Wyze3306",
-        "ref": "3.0.0",
         "repo": "BedrockOnLinux",
         "type": "github"
       }
@@ -44,11 +43,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796531898,
+        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
         "type": "github"
       },
       "original": {
@@ -109,11 +108,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1796214477,
-        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
+        "lastModified": 1796369363,
+        "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
         "type": "github"
       },
       "original": {
@@ -187,11 +186,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1794919665,
-        "narHash": "sha256-4ORg2vApKKBYe0q2wdcxXky6ylSpS8iEHZ2Si7TIXS0=",
+        "lastModified": 1796520516,
+        "narHash": "sha256-3JDA0d+CCYfgbAE7mW0ljL+DaHelJDny+7h66OwU5jc=",
         "owner": "splitshotz",
         "repo": "Vice",
-        "rev": "febbaa015ce78f0eb02e91a1bef5c853bcf5605f",
+        "rev": "4c629049100083a3cd394860499e251da28fde69",
         "type": "github"
       },
       "original": {

@@ -310,7 +310,7 @@
 				yabridge
 				yabridgectl
 				decent-sampler
-				easyeffects
+				#easyeffects
 
 				kdePackages.plasma-bigscreen
 				kdePackages.kdeconnect-kde

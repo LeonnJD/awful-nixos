@@ -10,7 +10,7 @@
 		};
 		nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 		bedrock-on-linux = {
-			url = "github:Wyze3306/BedrockOnLinux/3.0.0";
+			url = "github:Wyze3306/BedrockOnLinux";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		musnix.url = "github:musnix/musnix";
