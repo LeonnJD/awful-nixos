@@ -20,7 +20,7 @@
 		loader = {
 			efi.canTouchEfiVariables = true;
 			
-			systemd-boot.enable = true;
+			systemd-boot.enable = lib.mkForce false;
 
 			grub = {
 				enable = false;
@@ -37,6 +37,17 @@
 					    protocol: efi
 					    path: uuid(967c52cb-1313-488f-a91b-7d3afca2e4a9):/EFI/Microsoft/Boot/bootmgfw.efi
 					'';
+			};
+		};
+
+		lanzaboote = {
+			enable = true;
+			pkiBundle = "/var/lib/sbctl";
+			autoGenerateKeys.enable = true;
+			autoEnrollKeys = {
+			  enable = true;
+			  includeMicrosoftKeys = true;
+			  autoReboot = true;
 			};
 		};
 

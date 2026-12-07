@@ -20,6 +20,12 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		eacnix.url = "github:samos667/eacnix";
+		lanzaboote = {
+			url = "github:nix-community/lanzaboote/v1.2.0";
+			# Optional but recommended to limit the size of your system closure.
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+		
 	};
 
 	outputs = inputs@{
@@ -60,6 +66,8 @@
 					inputs.musnix.nixosModules.musnix
 					vice.nixosModules.default { services.vice.enable = true; }
 					eacnix.nixosModules.default
+					
+					lanzaboote.nixosModules.lanzaboote
 
 					({ pkgs, ... }: {
 						environment.systemPackages = [
