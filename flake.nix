@@ -19,6 +19,7 @@
 			url = "github:vicinaehq/extensions";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		eacnix.url = "github:samos667/eacnix";
 	};
 
 	outputs = inputs@{
@@ -31,6 +32,7 @@
 		musnix,
 		vice,
 		vicinae-extensions,
+		eacnix,
 		...
 	}: {
 		nixosConfigurations = {
@@ -57,11 +59,15 @@
 					nix-flatpak.nixosModules.nix-flatpak
 					inputs.musnix.nixosModules.musnix
 					vice.nixosModules.default { services.vice.enable = true; }
+					eacnix.nixosModules.default
 
 					({ pkgs, ... }: {
 						environment.systemPackages = [
 							bedrock-on-linux.packages.x86_64-linux.default
 						];
+
+						eacnix.enable = true;
+						eacnix.boot.addToBootOrder = true;
 					})
 				];			
 			};

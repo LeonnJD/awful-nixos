@@ -20,7 +20,7 @@
 		loader = {
 			efi.canTouchEfiVariables = true;
 			
-			systemd-boot.enable = false;
+			systemd-boot.enable = true;
 
 			grub = {
 				enable = false;
@@ -30,7 +30,7 @@
 			};
 			
 			limine = {
-				enable = true;
+				enable = false;
 				secureBoot.enable = true;
 				extraEntries = ''
 					  /Windows
