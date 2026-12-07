@@ -43,7 +43,13 @@
 		kernelPackages = pkgs.linuxPackages_latest;
 		kernelModules = [ "ntsync" ];
 	};
-		
+
+	systemd.tmpfiles.rules = [
+		"d /usr/lib/systemd/system 0755 root root -"
+		"d /usr/local/bin 0755 root root -"
+	];
+	programs.nix-ld.enable = true;
+	
 	networking = {
 		hostName = "starlight";
 		networkmanager.enable = true;

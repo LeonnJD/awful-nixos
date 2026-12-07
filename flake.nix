@@ -68,6 +68,7 @@
 
 						eacnix.enable = true;
 						eacnix.boot.addToBootOrder = true;
+						specialisation.eac.configuration.boot.kernelParams = [ "sysctl.kernel.kexec_load_disabled=1" ];
 					})
 				];			
 			};
