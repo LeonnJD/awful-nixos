@@ -227,7 +227,7 @@
 				#Nix Necessary
 				appimage-run			
 				home-manager
-
+				
 				#Terminal
 				kitty
 				micro
@@ -238,6 +238,7 @@
 				nvtop
 				unzip
 				sbctl
+				scrcpy
 				
 				#Utils
 				fastfetch
@@ -294,7 +295,12 @@
 						llm-ollama = true;
 					}
 					llm-ollama
+					beautifulsoup4
+					chromadb
+					httpx-curl-cffi
+					playwright
 				]))
+				playwright-driver.browsers
 
 				vinegar
 				(prismlauncher.override {
@@ -322,6 +328,12 @@
 				vital
 			]
 		);
+
+		sessionVariables = {
+			PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
+			PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+		};
+		
 
 		variables = {
 			RUSTICL_ENABLE = "radeonsi";

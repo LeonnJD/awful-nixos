@@ -2,7 +2,7 @@
 	description = "hello nix os flake please dont kill me thank u";
 
 	inputs = {
-		nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable/";
+		nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 		nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
 		home-manager = {
 			url = "github:nix-community/home-manager";
@@ -19,6 +19,7 @@
 			url = "github:vicinaehq/extensions";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		nixgl.url = "github:nix-community/nixGL";
 	};
 
 	outputs = inputs@{
@@ -31,23 +32,20 @@
 		musnix,
 		vice,
 		vicinae-extensions,
+		nixgl,
 		...
 	}: {
 		nixosConfigurations = {
-
-			extra-substituters = [ "https://cache.forall.systems" ];
-			extra-trusted-public-keys = [
-				"cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI="
-			];
-
 		
 			starlight = nixpkgs.lib.nixosSystem {
 
 				specialArgs = let system = "x86_64-linux"; in {
 					inherit inputs system;
+					overlays = [ nixgl.overlay ];
 
 					pkgs-stable = import nixpkgs-stable {
 						inherit system;
+						overlays = [ nixgl.overlay ];
 						config.allowUnfree = true;
 					};
 				};

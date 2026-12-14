@@ -26,14 +26,14 @@
 
   fileSystems."/mnt/Storage" =
     { device = "/dev/disk/by-uuid/28F42F21F42EF0AC";
-      fsType = "ntfs3";
-      options = [ "gid=1" "uid=1000" "nofail" ];
+      fsType = "ntfs";
+      options = [ "gid=1" "uid=1000" "nofail" "rw" ];
     };
 
   fileSystems."/mnt/Windows" =
     { device = "/dev/disk/by-uuid/62BA66ADBA667D83";
       fsType = "ntfs";
-      options = [ "gid=1" "uid=1000" "nofail" ];
+      options = [ "gid=1" "uid=1000" "nofail" "rw" ];
     };
 
   swapDevices = [ ];

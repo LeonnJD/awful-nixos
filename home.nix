@@ -48,6 +48,8 @@
 			defaultApplications = {
 				"inode/directory" = "org.kde.dolphin.desktop";
 				"audio/x-vorbis+ogg" = "vlc.desktop";
+				"audio/mpeg" = "vlc.desktop";
+				"audio/flac" = "vlc.desktop";
 				"video/mp4" = "vlc.desktop";
 				"x-scheme-handler/beeper" = "beepertexts.desktop";
 				"x-scheme-handler/discord" = "vesktop.desktop";
@@ -61,6 +63,7 @@
 			
 			associations.added = {
 				"audio/x-vorbis+ogg" = "vlc.desktop";
+				"audio/mpeg" = "vlc.desktop";
 				"video/mp4" = "vlc.desktop";
 			};
 		};
