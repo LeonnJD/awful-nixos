@@ -42,7 +42,7 @@
 
 		#kernelPackages = pkgs.linuxPackages_latest;
 		kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-		#kernelModules = [ "ntsync" ];
+		kernelModules = [ "ntsync" ];
 	};
 
 	chaotic.cachyos-eac.enable = true;
@@ -119,13 +119,13 @@
 			wireplumber.enable = true;
 		};
 
-		#flatpak = {
-		#	enable = true;
-		#	update.onActivation = true;
-		#	remotes = [{
-		#		name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-		#	}];
-		#};
+		flatpak = {
+			enable = true;
+			update.onActivation = true;
+			remotes = [{
+				name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+			}];
+		};
 
 		bootvine.enable = true;
 
@@ -367,13 +367,13 @@
 		];
 	};
 
-	#services.flatpak.packages = [
-	#	"com.github.tchx84.Flatseal"
-	#	"io.github.giantpinkrobots.flatsweep"
-	#	
-	#	"org.vinegarhq.Sober"
-	#	#"com.bitwig.BitwigStudio"
-	#];
+	services.flatpak.packages = [
+		"com.github.tchx84.Flatseal"
+		"io.github.giantpinkrobots.flatsweep"
+		
+		"org.vinegarhq.Sober"
+		#"com.bitwig.BitwigStudio"
+	];
 
 	fonts.packages = with pkgs; [
 		noto-fonts

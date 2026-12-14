@@ -54,9 +54,9 @@
 				
 				modules = [
 					./configuration.nix
-					#nix-flatpak.nixosModules.nix-flatpak
-					#inputs.musnix.nixosModules.musnix
-					#vice.nixosModules.default { services.vice.enable = true; }
+					nix-flatpak.nixosModules.nix-flatpak
+					inputs.musnix.nixosModules.musnix
+					vice.nixosModules.default { services.vice.enable = true; }
 					chaotic.nixosModules.default
 
 					({ pkgs, ... }: {
