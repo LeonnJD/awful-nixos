@@ -20,7 +20,7 @@
 		loader = {
 			efi.canTouchEfiVariables = true;
 			
-			systemd-boot.enable = false;
+			systemd-boot.enable = true;
 
 			grub = {
 				enable = false;
@@ -30,7 +30,7 @@
 			};
 			
 			limine = {
-				enable = true;
+				enable = false;
 				secureBoot.enable = true;
 				extraEntries = ''
 					  /Windows
@@ -40,10 +40,13 @@
 			};
 		};
 
-		kernelPackages = pkgs.linuxPackages_latest;
-		kernelModules = [ "ntsync" ];
+		#kernelPackages = pkgs.linuxPackages_latest;
+		kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+		#kernelModules = [ "ntsync" ];
 	};
-		
+
+	chaotic.cachyos-eac.enable = true;
+	
 	networking = {
 		hostName = "starlight"; # Define your hostname.
 		networkmanager.enable = true;
@@ -116,13 +119,13 @@
 			wireplumber.enable = true;
 		};
 
-		flatpak = {
-			enable = true;
-			update.onActivation = true;
-			remotes = [{
-				name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-			}];
-		};
+		#flatpak = {
+		#	enable = true;
+		#	update.onActivation = true;
+		#	remotes = [{
+		#		name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+		#	}];
+		#};
 
 		bootvine.enable = true;
 
@@ -187,6 +190,8 @@
 	};
 	
 	programs = {
+		nix-ld.enable = true;
+
 		hyprland = {
 			enable = true;
 			xwayland.enable = true;
@@ -216,7 +221,12 @@
 					pkgs.libxcrypt-legacy
 					pkgs.python3
 					pkgs.python3Packages.torch
-				]; 
+					pkgs.cacert
+					pkgs.openssl
+					pkgs.gnutls
+					pkgs.libsecret
+					pkgs.systemd
+				];
 			};
 		};
 	};
@@ -311,6 +321,7 @@
 				})
 				pumpkin
 				dolphin-emu
+				#epic-games-launcher
 
 				wineWow64Packages.yabridge
 				yabridge
@@ -332,6 +343,8 @@
 		sessionVariables = {
 			PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
 			PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+			SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+			NIX_SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
 		};
 		
 
@@ -354,13 +367,13 @@
 		];
 	};
 
-	services.flatpak.packages = [
-		"com.github.tchx84.Flatseal"
-		"io.github.giantpinkrobots.flatsweep"
-		
-		"org.vinegarhq.Sober"
-		#"com.bitwig.BitwigStudio"
-	];
+	#services.flatpak.packages = [
+	#	"com.github.tchx84.Flatseal"
+	#	"io.github.giantpinkrobots.flatsweep"
+	#	
+	#	"org.vinegarhq.Sober"
+	#	#"com.bitwig.BitwigStudio"
+	#];
 
 	fonts.packages = with pkgs; [
 		noto-fonts

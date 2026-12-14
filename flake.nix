@@ -20,6 +20,7 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		nixgl.url = "github:nix-community/nixGL";
+		chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 	};
 
 	outputs = inputs@{
@@ -33,6 +34,7 @@
 		vice,
 		vicinae-extensions,
 		nixgl,
+		chaotic,
 		...
 	}: {
 		nixosConfigurations = {
@@ -52,9 +54,10 @@
 				
 				modules = [
 					./configuration.nix
-					nix-flatpak.nixosModules.nix-flatpak
-					inputs.musnix.nixosModules.musnix
-					vice.nixosModules.default { services.vice.enable = true; }
+					#nix-flatpak.nixosModules.nix-flatpak
+					#inputs.musnix.nixosModules.musnix
+					#vice.nixosModules.default { services.vice.enable = true; }
+					chaotic.nixosModules.default
 
 					({ pkgs, ... }: {
 						environment.systemPackages = [
