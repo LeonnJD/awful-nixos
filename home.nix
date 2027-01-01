@@ -38,6 +38,16 @@
 			source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/mango.conf";
 			target = ".config/mango/config.conf";
 		};
+
+		godotExportTemplates = {
+			enable = true;
+			force = true;
+
+			source = "${pkgs.godot_4-export-templates-bin}/share/godot/export_templates";
+			target = ".local/share/godot/export_templates";
+		};
+		
+		
 	};
 
 	xdg = {
