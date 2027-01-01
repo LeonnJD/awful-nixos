@@ -313,7 +313,7 @@
 			wallpaper = [{
 				fit_mode = "fill";
 				monitor = "";
-				path = "/home/leonjd/Pictures/Wallpaper/einstein_ubuntu.jpg";
+				path = "/home/leonjd/Pictures/Wallpaper/AMTAO.jpg";
 			}];
 		};
 	};

@@ -13,8 +13,8 @@ hl.on("hyprland.start", function ()
 end)
 
 hl.monitor({
-	output   = "HDMI-A-1",
-	mode     = "preferred",
+	output   = "DP-1",
+	mode     = "2560x1440@99.95Hz",
 	position = "0x0",
 	scale    = "auto",
 })
@@ -85,7 +85,7 @@ hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 2, bezier = "def
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 6, bezier = "default" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 6, bezier = "default" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 6, bezier = "default" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 6, spring = "boing" })
+hl.animation({ leaf = "layers",        enabled = false,  speed = 6, spring = "boing" })
 hl.animation({ leaf = "layersIn",      enabled = true,  speed = 6, spring = "boing" })
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 6, spring = "boing" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 6, spring = "boing" })

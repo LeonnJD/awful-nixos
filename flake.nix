@@ -4,6 +4,7 @@
 	inputs = {
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 		nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+		nixpkgs-git.url = "github:nixos/nixpkgs/master";
 		home-manager = {
 			url = "github:nix-community/home-manager";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -20,13 +21,13 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		nixgl.url = "github:nix-community/nixGL";
-		chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 	};
 
 	outputs = inputs@{
 		self,
 		nixpkgs,
 		nixpkgs-stable,
+		nixpkgs-git,
 		home-manager,
 		nix-flatpak,
 		bedrock-on-linux,
@@ -34,7 +35,6 @@
 		vice,
 		vicinae-extensions,
 		nixgl,
-		chaotic,
 		...
 	}: {
 		nixosConfigurations = {
@@ -50,6 +50,12 @@
 						overlays = [ nixgl.overlay ];
 						config.allowUnfree = true;
 					};
+
+					pkgs-git = import nixpkgs-git {
+						inherit system;
+						overlays = [ nixgl.overlay ];
+						config.allowUnfree = true;
+					};
 				};
 				
 				modules = [
@@ -57,7 +63,6 @@
 					nix-flatpak.nixosModules.nix-flatpak
 					inputs.musnix.nixosModules.musnix
 					vice.nixosModules.default { services.vice.enable = true; }
-					chaotic.nixosModules.default
 
 					({ pkgs, ... }: {
 						environment.systemPackages = [

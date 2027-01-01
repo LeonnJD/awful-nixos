@@ -1,4 +1,4 @@
-{ inputs, config, pkgs, pkgs-stable, ... }:
+{ inputs, config, pkgs, pkgs-stable, pkgs-git, lib, ... }:
 
 {
 	imports = [ # Include the results of the hardware scan.
@@ -20,7 +20,7 @@
 		loader = {
 			efi.canTouchEfiVariables = true;
 			
-			systemd-boot.enable = true;
+			systemd-boot.enable = false;
 
 			grub = {
 				enable = false;
@@ -30,8 +30,9 @@
 			};
 			
 			limine = {
-				enable = false;
+				enable = true;
 				secureBoot.enable = true;
+				extraConfig = "timeout: 5";
 				extraEntries = ''
 					  /Windows
 					    protocol: efi
@@ -40,12 +41,9 @@
 			};
 		};
 
-		#kernelPackages = pkgs.linuxPackages_latest;
-		kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+		kernelPackages = pkgs.linuxPackages_latest;
 		kernelModules = [ "ntsync" ];
 	};
-
-	chaotic.cachyos-eac.enable = true;
 	
 	networking = {
 		hostName = "starlight"; # Define your hostname.
@@ -115,16 +113,18 @@
 			alsa.enable = true;
 			alsa.support32Bit = true;
 			pulse.enable = true;
-			#jack.enable = true;
 			wireplumber.enable = true;
 		};
 
 		flatpak = {
 			enable = true;
 			update.onActivation = true;
-			remotes = [{
-				name = "flathub"; location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-			}];
+			remotes = lib.mkOptionDefault [
+				{
+					name = "flathub";
+					location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+				}
+			];
 		};
 
 		bootvine.enable = true;
@@ -135,6 +135,8 @@
 		};
 
 		input-remapper.enable = true;
+
+		gnome.gnome-keyring.enable = true;
 	};
 
 	virtualisation = {
@@ -248,7 +250,6 @@
 				nvtop
 				unzip
 				sbctl
-				scrcpy
 				
 				#Utils
 				fastfetch
@@ -275,7 +276,6 @@
 				evince
 				libreoffice
 				parabolic
-				handbrake
 				localsend
 				
 				#User Apps
@@ -289,28 +289,23 @@
 				vacuum-tube
 				
 				bitwig-studio
-				davinci-resolve
 				krita
 				
 				jdk25
 				nodejs
 				qbittorrent
-				cloudflared
 				(python3.withPackages (python-pkgs: with python-pkgs; [
 					ollama
 					discordpy
 					requests
-					filetype
-					llm.withPlugins {
-						llm-ollama = true;
-					}
-					llm-ollama
 					beautifulsoup4
-					chromadb
-					httpx-curl-cffi
+					#chromadb
 					playwright
+					httpx-curl-cffi
 				]))
 				playwright-driver.browsers
+
+				godot
 
 				vinegar
 				(prismlauncher.override {
@@ -319,24 +314,27 @@
 						temurin-bin-25
 					];
 				})
-				pumpkin
-				dolphin-emu
-				#epic-games-launcher
+				ryubing
 
 				wineWow64Packages.yabridge
+				#wineWow64Packages.stable
 				yabridge
 				yabridgectl
-				decent-sampler
-				#easyeffects
+				#decent-sampler
 
 				kdePackages.plasma-bigscreen
 				kdePackages.kdeconnect-kde
 				kdePackages.plasma-keyboard
+				kdePackages.kdialog
 
 			]) ++ (with pkgs-stable; [
 				# stable programs here
 				gearlever
 				vital
+				handbrake
+			]) ++ (with pkgs-git; [
+				# latest version, must be compiled
+				discord-phoenix
 			]
 		);
 
@@ -386,8 +384,8 @@
 		dina-font
 		proggyfonts
 		font-awesome
-	] 
-	++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+	]; 
+	#++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
 	nixpkgs.overlays = [(final: prev: {
 		# For the standalone
@@ -403,6 +401,10 @@
 		    wrapProgram $out/bin/bitwig-studio \
 		      --prefix LD_LIBRARY_PATH : "/nix/store/zm9vsqqz6y4ss2kws9j6caj52wav2v49-mesa-25.0.5/lib:/nix/store/32z9wfjbi4ybp3g9vblafgz92731bqp3-mesa-25.0.5/lib:/nix/store/kxfp8jh8xyd8f24hr0l21ssbikwn0qan-mesa_glxindirect/lib:/nix/store/sq50878z0rdxwdyjw3fvbgf6wkpcnpcp-libglvnd-1.7.0/lib"
 		  '';
+		});
+
+		vice-clipper = prev.vice-clipper.overridePythonAttrs (old: {
+			dontCheckPythonMetadata = true;
 		});
 	})];
 	
