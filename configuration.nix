@@ -231,6 +231,14 @@
 				];
 			};
 		};
+
+		git = {
+			enable = true;
+			package = pkgs.gitFull;
+			config = {
+				credential.helper = "libsecret";
+			};
+		};
 	};
 
 	environment = {
@@ -244,7 +252,6 @@
 				kitty
 				micro
 				wget
-				git
 				btop
 				wev
 				nvtop
