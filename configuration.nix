@@ -313,6 +313,7 @@
 				playwright-driver.browsers
 
 				godot
+				love
 
 				vinegar
 				(prismlauncher.override {
